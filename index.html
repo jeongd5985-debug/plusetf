@@ -1,0 +1,152 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>PLUS ETF 데일리 대시보드</title>
+<style>
+body{font-family:'Pretendard','Noto Sans KR',sans-serif;background:#f5f6fa;margin:0;padding:24px;color:#222}
+h1{margin:0 0 4px;font-size:22px}.sub{color:#666;font-size:13px;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.card{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card .label{color:#888;font-size:12px}.card .value{font-size:22px;font-weight:700;margin-top:4px}
+.card .delta{font-size:13px;margin-top:2px}
+.pos{color:#d93025;font-weight:600}.neg{color:#1a73e8;font-weight:600}
+
+.summary{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:4px solid #ff7a00}
+.summary h3{margin:0 0 8px;font-size:14px;color:#444}
+.summary p{margin:4px 0;font-size:13.5px;line-height:1.6}
+
+.insight{background:#fff;border-radius:12px;padding:0;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.insight-head{background:#fff8e1;padding:12px 18px;border-left:4px solid #f5b100;font-weight:700;font-size:14px}
+.tabs{display:flex;border-bottom:1px solid #eee;background:#fafafa}
+.tab{padding:10px 18px;cursor:pointer;font-size:13px;color:#666;border-bottom:3px solid transparent;transition:.15s}
+.tab:hover{color:#222}
+.tab.active{color:#ff7a00;border-bottom-color:#ff7a00;background:#fff;font-weight:700}
+.tab-body{padding:18px 22px;font-size:13.5px;line-height:1.7;display:none}
+.tab-body.active{display:block}
+.tab-body b{color:#111}
+.tab-body .tag{display:inline-block;background:#fff3e0;color:#ff7a00;border-radius:6px;padding:1px 7px;font-size:11px;margin-right:6px;font-weight:600}
+.tab-body .tag.blue{background:#e8f0fe;color:#1a73e8}
+.tab-body .action{background:#f0f7ff;border-left:3px solid #1a73e8;padding:8px 12px;margin-top:10px;font-size:12.5px;border-radius:4px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.panel{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:12px}
+.panel h2{font-size:15px;margin:0 0 10px;border-left:4px solid #ff7a00;padding-left:8px}
+.panel.market h2{border-left-color:#1a73e8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #eee;text-align:left}
+th{background:#fafafa;font-weight:600;color:#555;font-size:12px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;background:#1a73e8;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;margin-left:6px}
+.badge.orange{background:#ff7a00}
+</style></head><body>
+<h1>🟠 PLUS ETF 데일리 대시보드</h1>
+<div class="sub">기준일: 2026-04-20 · Google Apps Script 자동 생성</div>
+
+<div class="kpis">
+ <div class="card"><div class="label">PLUS AUM 합계</div>
+  <div class="value">118,833 억원</div><div class="delta pos">DTD +226억</div></div>
+ <div class="card"><div class="label">순설정액 (DTD)</div>
+  <div class="value">+18 억원</div><div class="delta">펀드 79종</div></div>
+ <div class="card"><div class="label">고배당주 시리즈</div>
+  <div class="value">41,245 억원</div><div class="delta">PLUS 내 33%</div></div>
+ <div class="card"><div class="label">M/S (업계 순위)</div>
+  <div class="value">2.89%</div><div class="delta neg">6위 · 전일비 -0.02%p</div></div>
+</div>
+
+<!-- ★ 주요내용 요약 -->
+<div class="summary">
+ <h3>📌 주요내용 요약</h3>
+ <p>• PLUS 전체 NAV <b>+226억</b>, 설정증감 <b>+18억</b> — 증가 1위 <b>PLUS K방산(+144억)</b>, 감소 1위 <b>PLUS 고배당주(-133억)</b></p>
+ <p>• 시장 전체 증가 1위 <b>KODEX 반도체(+184억, 삼성)</b> / 감소 1위 <b>KODEX 200선물인버스2X(-215억)</b></p>
+ <p>• 시장은 <b>레버리지 자금이탈 + 해외주식/금리형 유입세</b> → PLUS 미국·HBM·K방산 라인에 우호적 환경</p>
+</div>
+
+<!-- ★ 경쟁사 비교 & 전략 코멘트 (탭) -->
+<div class="insight">
+ <div class="insight-head">🧭 오늘의 경쟁사 비교 & 전략 코멘트 <span style="font-weight:400;color:#888;font-size:12px">(AI 자동생성)</span></div>
+ <div class="tabs">
+  <div class="tab active" onclick="sw(event,'t1')">① M/S</div>
+  <div class="tab" onclick="sw(event,'t2')">② 카테고리</div>
+  <div class="tab" onclick="sw(event,'t3')">③ Flow</div>
+  <div class="tab" onclick="sw(event,'t4')">④ 상품갭</div>
+ </div>
+ <div id="t1" class="tab-body active">
+  <span class="tag">M/S 포지셔닝</span>
+  PLUS는 업계 <b>6위 (2.89%)</b>. 삼성(39.84%)·미래(31.59%)·한투(7.61%)·KB(7.03%)·신한(4.16%) 대비 격차.
+  전일비 M/S <b class="neg">-0.02%p</b>로 상위 5사 순자산 유입 속도가 당사보다 빠름
+  (특히 <b>신한 +484억, 삼성 +5,010억</b>).
+  <div class="action">👉 상위사 유입 테마(삼성: 반도체·미국 / 신한: 단기채·네트워크) 분해 후 경쟁 포인트 주간 점검</div>
+ </div>
+ <div id="t2" class="tab-body">
+  <span class="tag">카테고리 모멘텀</span>
+  은행채널 YTD 1위가 <b>'TIGER 반도체TOP10(+1.08조)'</b>인 반면,
+  당사 반도체 라인은 <b>'PLUS 글로벌HBM반도체(4,226억)'</b>로 사이즈 열위.
+  단, <b>HBM·우주항공·휴머노이드 등 테마형 니치</b>에서 DTD 플러스 지속.
+  <div class="action">👉 테마 특화 마케팅 재료(HBM 3세대 수주, 방산 수출 호조) 세일즈 노트화</div>
+ </div>
+ <div id="t3" class="tab-body">
+  <span class="tag blue">오늘의 자금 흐름</span>
+  시장 개인 순매수 1위가 <b>'KODEX 200선물인버스2X(+420억)'</b>로 투심은 <b>방어적</b>.
+  당사 <b>K방산(+145억)·글로벌HBM(+86억)</b> 등 공격 테마에 DTD 자금 유입.
+  <div class="action">👉 뉴스/SNS에서 '방산·AI 반등 수혜' 프레이밍으로 노출 확대 권고</div>
+ </div>
+ <div id="t4" class="tab-body">
+  <span class="tag">플래그십 관리</span>
+  고배당주 시리즈 3종 합산 <b>41,245억 (PLUS 총 AUM의 33%)</b> — 수익률·M/S 쌍방 견인축.
+  단일 상품(고배당주) DTD <b class="neg">-133억</b>으로 최대 감소.
+  <div class="action">👉 경쟁사 'PLUS 고배당주 vs RISE 코리아밸류업(+2,110억 YTD)' 상대성과 주간 리포트화 필요</div>
+ </div>
+</div>
+
+<div class="grid2">
+ <div class="panel"><h2>🔺 PLUS 증가 TOP5 <span class="badge orange">PLUS</span></h2>
+  <table><thead><tr><th>펀드</th><th>DTD(억)</th><th>AUM(억)</th></tr></thead>
+  <tbody>
+  <tr><td>PLUS K방산</td><td class="num pos">+145</td><td class="num">17,829</td></tr>
+  <tr><td>PLUS 200</td><td class="num pos">+117</td><td class="num">14,984</td></tr>
+  <tr><td>PLUS 글로벌HBM반도체</td><td class="num pos">+86</td><td class="num">4,226</td></tr>
+  <tr><td>PLUS 금채권혼합</td><td class="num pos">+8</td><td class="num">1,538</td></tr>
+  <tr><td>PLUS K방산소부장</td><td class="num pos">+8</td><td class="num">179</td></tr>
+  </tbody></table></div>
+ <div class="panel"><h2>🔻 PLUS 감소 TOP5 <span class="badge orange">PLUS</span></h2>
+  <table><thead><tr><th>펀드</th><th>DTD(억)</th><th>AUM(억)</th></tr></thead>
+  <tbody>
+  <tr><td>PLUS 고배당주</td><td class="num neg">-133</td><td class="num">27,816</td></tr>
+  <tr><td>PLUS 우주항공&UAM</td><td class="num neg">-68</td><td class="num">3,320</td></tr>
+  <tr><td>PLUS 테슬라위클리커버드콜채권혼합</td><td class="num neg">-35</td><td class="num">1,199</td></tr>
+  <tr><td>PLUS 글로벌희토류</td><td class="num neg">-25</td><td class="num">619</td></tr>
+  <tr><td>PLUS 고배당주채권혼합</td><td class="num neg">-15</td><td class="num">8,067</td></tr>
+  </tbody></table></div>
+</div>
+
+<div class="grid2">
+ <div class="panel market"><h2>🔺 시장 전체 증가 TOP5 <span class="badge">Market</span></h2>
+  <table><thead><tr><th>종목</th><th>운용사</th><th>DTD(억)</th></tr></thead>
+  <tbody>
+  <tr><td>KODEX 반도체</td><td>삼성</td><td class="num pos">+184</td></tr>
+  <tr><td>KODEX 미국S&P500</td><td>삼성</td><td class="num pos">+110</td></tr>
+  <tr><td>TIGER 미국필라델피아반도체</td><td>미래</td><td class="num pos">+98</td></tr>
+  <tr><td>RISE 단기채권알파액티브</td><td>KB</td><td class="num pos">+92</td></tr>
+  <tr><td>PLUS K방산</td><td>한화</td><td class="num pos">+145</td></tr>
+  </tbody></table></div>
+ <div class="panel market"><h2>🔻 시장 전체 감소 TOP5 <span class="badge">Market</span></h2>
+  <table><thead><tr><th>종목</th><th>운용사</th><th>DTD(억)</th></tr></thead>
+  <tbody>
+  <tr><td>KODEX 200선물인버스2X</td><td>삼성</td><td class="num neg">-215</td></tr>
+  <tr><td>TIGER 코스닥150레버리지</td><td>미래</td><td class="num neg">-188</td></tr>
+  <tr><td>KODEX 레버리지</td><td>삼성</td><td class="num neg">-142</td></tr>
+  <tr><td>PLUS 고배당주</td><td>한화</td><td class="num neg">-133</td></tr>
+  <tr><td>RISE 코스피</td><td>KB</td><td class="num neg">-95</td></tr>
+  </tbody></table></div>
+</div>
+
+<div style="color:#999;font-size:11px;margin-top:16px;text-align:right">
+  Source: AUM_Raw + Market_Raw + Competitors_Raw</div>
+
+<script>
+function sw(e, id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-body').forEach(t=>t.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body></html>
